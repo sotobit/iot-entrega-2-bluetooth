@@ -1,0 +1,9 @@
+ID,Condición,Bytes en servidor,D13,Duración ms,Veredicto
+1,Normal,6,1,4.4,Cumple
+2,Normal,6,1,2.2,Cumple
+3,Normal,6,1,2.1,Cumple
+4,Normal,6,1,1.9,Cumple
+5,Normal,6,1,1.9,Cumple
+6,AP ausente,0,0,1.4,Cumple
+7,Sin servicio,0,0,1.7,Cumple
+8,ACK incorrecto,6,0,8006.0,Cumple

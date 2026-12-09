@@ -1,0 +1,14 @@
+digraph circuito {
+ graph [rankdir=LR, bgcolor="white", nodesep=0.25, ranksep=0.35, margin=0];
+ node [shape=box,style="rounded,filled",fillcolor="#eef6f8",fontname="Helvetica",fontsize=12];
+ edge [fontname="Helvetica",fontsize=10,color="#265564"];
+ uno [label="Arduino Uno Rev3\nUART hardware · 9600 8N1"];
+ esp [label="ESP-01 / ESP8266\nFirmware ESP-AT"];
+ div [label="1 kΩ serie\n2 kΩ a GND"];
+ fuente [label="Fuente de 3,3 V ≥ 500 mA\n100 nF + 10 µF a GND"];
+ uno -> div [label="D1 / TX"]; div -> esp [label="RX"];
+ esp -> uno [label="TX → D0 / RX",constraint=false];
+ fuente -> esp [label="VCC"];
+ tierra [label="Masa común"]; tierra -> uno [label="GND"]; tierra -> esp [label="GND"];
+ pull [label="3,3 V mediante 10 kΩ\npor señal"]; pull -> esp [label="EN, RST, GPIO0, GPIO2"];
+}

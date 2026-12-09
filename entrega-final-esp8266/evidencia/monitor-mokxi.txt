@@ -1,0 +1,31 @@
+Simulation started: 4 parts, 5 nets.
+uno1 › [WiFiEsp] Initializing ESP module
+esp1 › esp01at: ready, AT 1.6.2 at 9600 baud, WiFi mode 2 (SoftAP: send AT+CWMODE=1 to join a network).
+uno1 › [WiFiEsp] >>> TIMEOUT >>>
+esp1 › esp01at: ready, AT 1.6.2 at 9600 baud, WiFi mode 2 (SoftAP: send AT+CWMODE=1 to join a network).
+uno1 › [WiFiEsp] Initilization successful - 2.2.1
+uno1 › Joining Mokxi-Lab
+esp1 › esp01at: joined Mokxi-Lab, address 192.168.4.2.
+uno1 › [WiFiEsp] Connected to Mokxi-Lab
+uno1 › Red conectada. IP del Uno: 192.168.4.2
+uno1 › GET http://time.mokxi/
+uno1 › [WiFiEsp] Connecting to time.mokxi
+esp1 › esp01at: link 3 open, TCP time.mokxi:80.
+esp1 › esp01at: GET http://time.mokxi/ -> 200
+uno1 › HTTP/1.1 200 OK
+uno1 › Content-Type: text/plain
+uno1 › Content-Length: 24
+uno1 › Connection: close
+uno1 › 
+uno1 › 2026-01-01T00:00:09.028Z
+uno1 › GET http://weather.mokxi/
+uno1 › [WiFiEsp] Connecting to weather.mokxi
+esp1 › esp01at: link 3 open, TCP weather.mokxi:80.
+esp1 › esp01at: GET http://weather.mokxi/ -> 200
+uno1 › HTTP/1.1 200 OK
+uno1 › Content-Type: application/json
+uno1 › Content-Length: 71
+uno1 › Connection: close
+uno1 › 
+uno1 › {"location":"Mokxi","temperatureC":21.5,"humidity":48,"simulated":true}
+uno1 › Fin de las dos consultas.

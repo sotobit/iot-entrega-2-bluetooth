@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "name": "Entrega final - Uno y ESP-01 por WiFi",
+  "parts": [
+    {
+      "id": "bb1",
+      "type": "breadboard-half",
+      "props": {},
+      "x": 0,
+      "y": 0,
+      "rot": 0
+    },
+    {
+      "id": "uno1",
+      "type": "uno",
+      "props": {},
+      "x": -660,
+      "y": 0,
+      "rot": 0,
+      "program": {
+        "name": "esp01atclient"
+      }
+    },
+    {
+      "id": "esp1",
+      "type": "esp01at",
+      "props": {
+        "baud": "9600"
+      },
+      "x": 220,
+      "y": -340,
+      "rot": 0
+    },
+    {
+      "id": "r1",
+      "type": "resistor",
+      "props": {
+        "value": 1000
+      },
+      "x": 200,
+      "y": 280,
+      "rot": 0
+    },
+    {
+      "id": "r2",
+      "type": "resistor",
+      "props": {
+        "value": 2000
+      },
+      "x": 280,
+      "y": 260,
+      "rot": 0
+    }
+  ],
+  "wires": [
+    {
+      "id": "w1",
+      "from": "uno1:3V3",
+      "to": "bb1:tp2",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": -520,
+          "y": 480
+        },
+        {
+          "x": 60,
+          "y": 480
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "from": "uno1:GNDb",
+      "to": "bb1:tn3",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": -480,
+          "y": 520
+        },
+        {
+          "x": 80,
+          "y": 520
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "from": "bb1:tn5",
+      "to": "bb1:bn5",
+      "color": "#7a8290",
+      "bends": [
+        {
+          "x": 120,
+          "y": 200
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "from": "esp1:3V3",
+      "to": "bb1:tp20",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 420,
+          "y": -180
+        },
+        {
+          "x": 480,
+          "y": -180
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "from": "esp1:EN",
+      "to": "bb1:tp18",
+      "color": "#e14b4b",
+      "bends": [
+        {
+          "x": 420,
+          "y": -380
+        },
+        {
+          "x": 520,
+          "y": -380
+        },
+        {
+          "x": 520,
+          "y": 0
+        },
+        {
+          "x": 440,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "from": "esp1:GND",
+      "to": "bb1:tn16",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 400,
+          "y": -360
+        },
+        {
+          "x": 440,
+          "y": -360
+        },
+        {
+          "x": 440,
+          "y": -20
+        },
+        {
+          "x": 400,
+          "y": -20
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "from": "uno1:7",
+      "to": "bb1:c10",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": -340,
+          "y": -120
+        },
+        {
+          "x": 200,
+          "y": -120
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "from": "bb1:a18",
+      "to": "bb1:bn15",
+      "color": "#2f6fed",
+      "bends": [
+        {
+          "x": 360,
+          "y": 340
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "from": "esp1:RX",
+      "to": "bb1:e14",
+      "color": "#e8a33d",
+      "bends": [
+        {
+          "x": 400,
+          "y": -100
+        },
+        {
+          "x": 280,
+          "y": -100
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "from": "esp1:TX",
+      "to": "uno1:6",
+      "color": "#20b2c6",
+      "bends": [
+        {
+          "x": 420,
+          "y": -320
+        },
+        {
+          "x": -320,
+          "y": -320
+        }
+      ]
+    }
+  ],
+  "projects": {
+    "uno1": {
+      "files": {
+        "sketch.ino": "// Adaptado del ejemplo Uno on WiFi with an ESP-01 de Mokxi.\n// D6 recibe de TX del ESP. D7 transmite mediante el divisor 1k/2k.\n#include <WiFiEsp.h>\n#include <SoftwareSerial.h>\n\nSoftwareSerial esp(6, 7); // RX, TX\n\nconst char ssid[] = \"Mokxi-Lab\";\nconst char pass[] = \"breadboard\";\nconst char *hosts[] = {\"time.mokxi\", \"weather.mokxi\"};\n\nWiFiEspClient client;\n\n\nvoid setup() {\n  Serial.begin(115200);\n  esp.begin(9600);\n  WiFi.init(&esp);\n  if (WiFi.status() == WL_NO_SHIELD) {\n    Serial.println(\"No ESP-01 answers: check TX, RX and the baud rate.\");\n    while (true) {}\n  }\n  Serial.print(\"Joining \");\n  Serial.println(ssid);\n  while (WiFi.begin(ssid, pass) != WL_CONNECTED) {\n    delay(1000);\n  }\n  Serial.print(\"Red conectada. IP del Uno: \");\n  Serial.println(WiFi.localIP());\n}\n\nvoid fetch(const char *host) {\n  Serial.print(\"GET http://\");\n  Serial.print(host);\n  Serial.println(\"/\");\n  if (!client.connect(host, 80)) {\n    Serial.println(\"Could not connect\");\n    return;\n  }\n  client.print(\"GET / HTTP/1.1\\r\\nHost: \");\n  client.print(host);\n  client.print(\"\\r\\nConnection: close\\r\\n\\r\\n\");\n  // Read the answer as it arrives, the headers then the body.\n  unsigned long start = millis();\n  while (millis() - start < 3000) {\n    while (client.available()) {\n      Serial.write(client.read());\n      start = millis();\n    }\n    if (!client) break; // the server closed the link after the body\n  }\n  Serial.println();\n  client.stop();\n}\n\nvoid loop() {\n  fetch(hosts[0]);\n  fetch(hosts[1]);\n  Serial.println(\"Fin de las dos consultas.\");\n  while (true) { delay(1000); }\n}\n"
+      },
+      "main": "sketch.ino"
+    }
+  }
+}

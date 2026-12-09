@@ -1,0 +1,22 @@
+Uno → ESP    AT
+ESP → Uno    OK
+Uno → ESP    ATE0
+ESP → Uno    OK
+Uno → ESP    AT+CWMODE=1
+ESP → Uno    OK
+Uno → ESP    AT+CWJAP="AulaIoT","clave-lab"
+ESP → Uno    WIFI GOT IP
+OK
+Uno → ESP    AT+CIPMUX=0
+ESP → Uno    OK
+Uno → ESP    AT+CIPSTART="TCP","127.0.0.1",18766
+ESP → Uno    CONNECT
+OK
+Uno → ESP    AT+CIPSEND=6
+ESP → Uno    >
+Servidor TCP RX b'UNO:01' | TX b'BAD:01'
+ESP → Uno    SEND OK
+ESP → Uno    +IPD,6:BAD:01
+Uno → ESP    AT+CIPCLOSE
+ESP → Uno    OK
+Resultado    D13=0, 8006.0 ms, verifica=True

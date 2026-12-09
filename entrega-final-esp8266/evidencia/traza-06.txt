@@ -1,0 +1,9 @@
+Uno → ESP    AT
+ESP → Uno    OK
+Uno → ESP    ATE0
+ESP → Uno    OK
+Uno → ESP    AT+CWMODE=1
+ESP → Uno    OK
+Uno → ESP    AT+CWJAP="AulaIoT","clave-lab"
+ESP → Uno    FAIL
+Resultado    D13=0, 1.4 ms, verifica=True
